@@ -5,9 +5,14 @@ import Home from './pages/Home'
 import { testApiConnection } from './services/testApi' // change to your file's path
 
 export default function App() {
+  
   useEffect(() => {
     testApiConnection().catch(() => {}) 
   }, [])
+
+  useEffect(() => {
+  testDatabaseConnection().catch(() => {})
+}, [])
 
   return (
     <BrowserRouter>

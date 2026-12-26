@@ -14,3 +14,17 @@ export const testApiConnection = async () => {
         throw error;
     }
 };
+
+export const testDatabaseConnection = async () => {
+    try {
+        const response = await api.get("/db-test");
+
+        console.log("DB Response:", response.data);
+
+        return response.data;
+    } catch (error) {
+        console.error("DB Connection Error:", error.response?.data ?? error);
+
+        throw error;
+    }
+};
