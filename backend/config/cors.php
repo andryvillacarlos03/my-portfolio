@@ -15,13 +15,18 @@ return [
     |
     */
 
-    'paths' => ['api/*', 'sanctum/csrf-cookie'],
+    'paths' => ['api/*'],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => [
+        'https://andryvillacarlos.vercel.app',
+        'http://localhost:5173',
+    ],
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => [
+        '#^https://my-portfolio-[a-z0-9]+-andry-9917\.vercel\.app$#',
+    ],
 
     'allowed_headers' => ['*'],
 
