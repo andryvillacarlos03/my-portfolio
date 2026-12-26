@@ -5,7 +5,7 @@ export const profile = {
   highlight: 'Experiences.',
   short_intro: 'I build reliable web applications with modern technologies and thoughtful development.',
   about: 'Add a short introduction about your studies and what you are learning now.',
-  image_url: '/images/hero.jpg',
+  image_url: 'images/hero.jpg',
 }
 
 const tags = (...names) => names.map((name) => ({ id: name, name }))
