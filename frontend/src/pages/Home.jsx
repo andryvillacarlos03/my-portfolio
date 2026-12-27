@@ -12,6 +12,7 @@ export default function Home() {
       <FeaturedProjects projects={projects} />
       <About profile={profile} />
       <Skills skills={skills} />
+      <button>Display Name</button>
       <Contact />
     </>
   )
