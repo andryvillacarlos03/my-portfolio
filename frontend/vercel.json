@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://my-portfolio-production-21b5d0e4.up.railway.app/api/:path*" },
+    { "source": "/sanctum/:path*", "destination": "https://my-portfolio-production-21b5d0e4.up.railway.app/sanctum/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
