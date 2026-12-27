@@ -16,7 +16,7 @@ Route::get('/db-test', function () {
 
         return response()->json([
             'success' => false,
-            'message' => $e->getMessage()
+            'message' => "Database failed"
         ], 500);
     }
 });
