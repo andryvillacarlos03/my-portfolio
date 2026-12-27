@@ -1,24 +1,24 @@
-import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import PublicLayout from './components/layout/PublicLayout'
 import Home from './pages/Home'
-import { testApiConnection, testDatabaseConnection } from './services/testApi'
+import Login from './pages/Login'
+import AdminLayout from './components/layout/AdminLayout';
+import Dashboard from './pages/admin/Dashboard';
 
 export default function App() {
-
-  useEffect(() => {
-    testApiConnection().catch(() => {}) 
-  }, [])
-
-  useEffect(() => {
-  testDatabaseConnection().catch(() => {})
-}, [])
-
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
+        </Route>
+
+        <Route
+          path="/studio/login"
+          element={<Login onSuccess={() => window.location.assign('/admin/dashboard')} />}
+        />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="dashboard" element={<Dashboard />} />
         </Route>
       </Routes>
     </BrowserRouter>

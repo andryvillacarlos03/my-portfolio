@@ -1,32 +1,15 @@
 <?php
 
+use App\Http\Controllers\Auth\AuthenticationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\DB;
 
-Route::get('/db-test', function () {
-    try {
-        return response()->json([
-            'success' => true,
-            'database' => DB::connection()->getDatabaseName(),
-            'migrations' => DB::table('migrations')->count(),
-        ]);
-    } catch (\Throwable $e) {
-        report($e); // details go to the Railway logs
+// Public
+Route::post('/admin/login', [AuthenticationController::class, 'login'])
+    ->middleware('throttle:5,1');
 
-        return response()->json([
-            'success' => false,
-            'message' => "Database failed"
-        ], 500);
-    }
-});
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-
-
-
-Route::get('/test', function () {
-  return response()->json(['success' => true, 'message' => 'Laravel API is connected successfully!',]);
+// Signed in only
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', fn (Request $request) => $request->user());
+    Route::post('/admin/logout', [AuthenticationController::class, 'logout']);
 });
