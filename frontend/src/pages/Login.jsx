@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { login } from '../services/authService';
 
 const inputClass =
@@ -7,6 +7,7 @@ const inputClass =
   'focus:border-[#2168FF] focus:outline-none focus:ring-2 focus:ring-[#2168FF]/40';
 
 export default function Login({ onSuccess }) {
+
   const [form, setForm] = useState({ username: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -17,20 +18,21 @@ export default function Login({ onSuccess }) {
   }
 
   async function handleSubmit(e) {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
-    try {
-      const data = await login(form);
-      onSuccess?.(data);
-    } catch (err) {
-      const status = err.response?.status;
-      if (status === 401 || status === 422) setError('Invalid username or password.');
-      else if (status === 429) setError('Too many attempts. Wait a minute, then try again.');
-      else setError('Could not sign in. Check your connection and try again.');
-    } finally {
-      setLoading(false);
-    }
+
+      e.preventDefault();
+      setError('');
+      setLoading(true);
+      try {
+        const data = await login(form);
+        onSuccess?.(data);
+      } catch (err) {
+        const status = err.response?.status;
+        if (status === 401 || status === 422) setError('Invalid username or password.');
+        else if (status === 429) setError('Too many attempts. Wait a minute, then try again.');
+        else setError('Could not sign in. Check your connection and try again.');
+      } finally {
+        setLoading(false);
+      }
   }
 
   return (
@@ -70,13 +72,13 @@ export default function Login({ onSuccess }) {
               </button>
             </div>
           </div>
-
-          <button type="submit" disabled={loading}
-            className="h-12 w-full rounded-full bg-[#2168FF] font-semibold hover:bg-[#1A57DB]
-              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white
-              disabled:opacity-60">
-            {loading ? 'Signing in…' : 'Sign in'}
-          </button>
+            <button type="submit" disabled={loading}
+              className="flex h-12 cursor-pointer w-full items-center justify-center gap-2 rounded-full bg-[#2168FF] font-semibold
+                hover:bg-[#1A57DB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white
+                disabled:cursor-not-allowed disabled:opacity-60">
+              {loading && <Loader2 size={20} aria-hidden="true" className="animate-spin" />}
+              {loading ? 'Signing in…' : 'Sign in'}
+            </button>
         </form>
       </div>
 

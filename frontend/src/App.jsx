@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import AdminLayout from './components/layout/AdminLayout';
 import Dashboard from './pages/admin/Dashboard';
+import ProjectManagement from './pages/admin/ProjectManagement';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         />
         <Route path="/admin" element={<AdminLayout />}>
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="projects" element={<ProjectManagement/>}/>
         </Route>
       </Routes>
     </BrowserRouter>

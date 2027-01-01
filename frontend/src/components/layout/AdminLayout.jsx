@@ -14,7 +14,7 @@ const links = [
 ];
 
 export default function AdminLayout() {
-  const [user, setUser] = useState(undefined); // undefined means still checking
+  const [user, setUser] = useState(undefined);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
