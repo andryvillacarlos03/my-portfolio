@@ -9,6 +9,7 @@ return new class extends Migration {
     public function up(): void {
 
         Schema::create('projects', function (Blueprint $table) {
+
             $table->id();
             $table->string('title', 150);
             $table->string('slug', 170)->unique();
@@ -26,14 +27,13 @@ return new class extends Migration {
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
-
             $table->index(['status', 'sort_order']);
             $table->index(['status', 'is_featured', 'sort_order']);
         });
     }
 
     public function down(): void {
-        
+
         Schema::dropIfExists('projects');
     }
 };
